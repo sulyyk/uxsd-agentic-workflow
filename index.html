@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX / Service Design — Workflow & Skills Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --ink-muted: #94a3b8;
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
+
+    --human: #e85d26;
+    --human-bg: #fff7ed;
+    --agent: #0891b2;
+    --agent-bg: #ecfeff;
+    --hybrid: #7c3aed;
+    --hybrid-bg: #f5f3ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === GRAIN OVERLAY === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrapper {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* === HEADER === */
+  .header {
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -40px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(28px, 5vw, 42px);
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: #6366f1;
+  }
+
+  .header p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 620px;
+    margin-top: 14px;
+    line-height: 1.65;
+  }
+
+  /* === LEGEND === */
+  .legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .legend-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .legend-btn:hover { border-color: #cbd5e1; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+  .legend-btn.active-human { border-color: var(--human); background: var(--human-bg); }
+  .legend-btn.active-agent { border-color: var(--agent); background: var(--agent-bg); }
+  .legend-btn.active-hybrid { border-color: var(--hybrid); background: var(--hybrid-bg); }
+
+  .legend-icon { font-size: 18px; }
+  .legend-label { font-size: 12px; font-weight: 700; }
+  .legend-desc { font-size: 10px; color: var(--ink-muted); max-width: 200px; line-height: 1.35; }
+
+  .legend-btn[data-type="human"] .legend-label { color: var(--human); }
+  .legend-btn[data-type="agent"] .legend-label { color: var(--agent); }
+  .legend-btn[data-type="hybrid"] .legend-label { color: var(--hybrid); }
+
+  /* === GLOBAL STATS === */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .stat-card {
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .stat-card.total {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border: none;
+    color: #e2e8f0;
+  }
+
+  .stat-number {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  .stat-card[data-type="human"] .stat-number { color: var(--human); }
+  .stat-card[data-type="agent"] .stat-number { color: var(--agent); }
+  .stat-card[data-type="hybrid"] .stat-number { color: var(--hybrid); }
+  .stat-card[data-type="human"] .stat-label { color: var(--human); }
+  .stat-card[data-type="agent"] .stat-label { color: var(--agent); }
+  .stat-card[data-type="hybrid"] .stat-label { color: var(--hybrid); }
+
+  /* === PHASE TIMELINE === */
+  .timeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 12px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .timeline-node {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 3px solid transparent;
+    flex-shrink: 0;
+    font-family: inherit;
+    background: #e2e8f0;
+    color: var(--ink-muted);
+  }
+
+  .timeline-connector {
+    width: 28px;
+    height: 2px;
+    background: var(--border);
+    flex-shrink: 0;
+    transition: background 0.25s;
+  }
+
+  /* === PHASE PILLS === */
+  .phase-pills {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .phase-pill {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    background: var(--border-light);
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    letter-spacing: -0.01em;
+  }
+
+  .phase-pill:hover { background: #e2e8f0; }
+
+  .pill-num { opacity: 0.5; margin-right: 3px; }
+
+  /* === PHASE HEADER === */
+  .phase-header {
+    padding: 24px 28px;
+    border-radius: 16px;
+    color: #fff;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-header::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+
+  .phase-header .phase-count {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .phase-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+
+  .phase-header .phase-desc {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 8px;
+    line-height: 1.55;
+    max-width: 600px;
+  }
+
+  /* === PHASE SUMMARY BAR === */
+  .phase-summary {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .phase-summary .ps-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .ps-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ps-bar {
+    height: 8px;
+    border-radius: 4px;
+    opacity: 0.8;
+    min-width: 8px;
+  }
+
+  .ps-text {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* === CONTROLS === */
+  .controls {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+  }
+
+  .ctrl-btn {
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+
+  .ctrl-btn:hover { border-color: #cbd5e1; color: var(--ink-soft); }
+
+  /* === TASK CARDS === */
+  .task-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .task-card {
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    transition: all 0.25s ease;
+    overflow: hidden;
+  }
+
+  .task-card.expanded {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  .task-toggle {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+  }
+
+  .task-toggle:hover { background: #fafbfc; }
+
+  .task-icon { font-size: 22px; flex-shrink: 0; }
+
+  .task-info { flex: 1; min-width: 0; }
+
+  .task-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .task-meta {
+    display: flex;
+    gap: 6px;
+    margin-top: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .task-count {
+    font-size: 10px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 99px;
+    padding: 2px 7px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-icon { font-size: 11px; }
+
+  .badge-human { color: var(--human); background: var(--human-bg); border: 1px solid rgba(232,93,38,0.12); }
+  .badge-agent { color: var(--agent); background: var(--agent-bg); border: 1px solid rgba(8,145,178,0.12); }
+  .badge-hybrid { color: var(--hybrid); background: var(--hybrid-bg); border: 1px solid rgba(124,58,237,0.12); }
+
+  /* Ratio bars */
+  .ratio-bars {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+
+  .ratio-seg {
+    height: 6px;
+    border-radius: 3px;
+    opacity: 0.7;
+    min-width: 4px;
+  }
+
+  .task-arrow {
+    font-size: 14px;
+    color: var(--ink-muted);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .task-card.expanded .task-arrow { transform: rotate(180deg); }
+
+  /* Subtask list */
+  .subtask-list {
+    padding: 0 20px 16px;
+    display: none;
+  }
+
+  .task-card.expanded .subtask-list { display: block; }
+
+  .subtask-divider {
+    height: 1px;
+    margin-bottom: 12px;
+  }
+
+  .subtask-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .subtask-row:last-child { border-bottom: none; }
+
+  .st-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .st-icon-human { background: var(--human-bg); border: 1px solid rgba(232,93,38,0.2); }
+  .st-icon-agent { background: var(--agent-bg); border: 1px solid rgba(8,145,178,0.2); }
+  .st-icon-hybrid { background: var(--hybrid-bg); border: 1px solid rgba(124,58,237,0.2); }
+
+  .st-text {
+    flex: 1;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.45;
+    min-width: 0;
+  }
+
+  /* Empty state */
+  .empty-state {
+    padding: 40px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--ink-muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .footer strong { color: var(--ink-soft); }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .anim-in {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .anim-d1 { animation-delay: 0.05s; }
+  .anim-d2 { animation-delay: 0.1s; }
+  .anim-d3 { animation-delay: 0.15s; }
+  .anim-d4 { animation-delay: 0.2s; }
+
+  /* === PRINT === */
+  @media print {
+    body::before { display: none; }
+    .legend-btn, .ctrl-btn, .phase-pill, .timeline { display: none !important; }
+    .task-card .subtask-list { display: block !important; }
+    .task-card { break-inside: avoid; }
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 600px) {
+    .wrapper { padding: 28px 16px 60px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .legend { flex-direction: column; }
+    .phase-pills { gap: 4px; }
+    .phase-pill { font-size: 11px; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper" id="app">
+  <!-- Header -->
+  <div class="header anim-in">
+    <div class="eyebrow">DDaT Skills Audit — UX &amp; Service Design</div>
+    <h1>UX / Service Design<br><em>Workflow &amp; Skills Map</em></h1>
+    <p>A comprehensive mapping of phases, tasks, and subtasks across the UX/SD lifecycle in a public sector / DDaT context — with human vs agent responsibility indicators for the future of agentic delivery.</p>
+  </div>
+
+  <!-- Legend (filter buttons) -->
+  <div class="legend anim-in anim-d1" id="legend"></div>
+
+  <!-- Global Stats -->
+  <div class="stats-grid anim-in anim-d2" id="stats"></div>
+
+  <!-- Timeline -->
+  <div class="timeline anim-in anim-d2" id="timeline"></div>
+
+  <!-- Phase Pills -->
+  <div class="phase-pills anim-in anim-d3" id="pills"></div>
+
+  <!-- Phase Header -->
+  <div id="phaseHeader" class="anim-in anim-d3"></div>
+
+  <!-- Phase Summary -->
+  <div id="phaseSummary"></div>
+
+  <!-- Controls -->
+  <div class="controls" id="controls"></div>
+
+  <!-- Task Cards -->
+  <div class="task-cards" id="taskCards"></div>
+
+  <!-- Footer -->
+  <div class="footer" id="footer"></div>
+</div>
+
+<script>
+// ===================================================================
+// DATA
+// ===================================================================
+const PHASES = [
+  {
+    id: "discovery", name: "Discovery & Framing", color: "#1a3a4a", accent: "#3ecfb4",
+    description: "Understanding the problem space, policy landscape, and user needs before any design begins.",
+    tasks: [
+      { name: "Landscape & Policy Analysis", icon: "🏛️", agent: "hybrid", subtasks: [
+        { name: "Review existing policy documentation and legislative context", agent: "agent" },
+        { name: "Map regulatory constraints and compliance requirements", agent: "agent" },
+        { name: "Audit existing digital services and pain points", agent: "hybrid" },
+        { name: "Benchmark comparable services (cross-gov and private sector)", agent: "agent" },
+        { name: "Identify GDS / DDaT service standard alignment gaps", agent: "hybrid" },
+        { name: "Summarise departmental strategy and transformation goals", agent: "agent" },
+      ]},
+      { name: "Stakeholder Mapping & Engagement", icon: "🤝", agent: "human", subtasks: [
+        { name: "Identify and prioritise internal and external stakeholders", agent: "hybrid" },
+        { name: "Conduct stakeholder interviews to understand priorities and constraints", agent: "human" },
+        { name: "Map organisational power dynamics and decision-making structures", agent: "human" },
+        { name: "Facilitate alignment workshops with policy, tech, and delivery leads", agent: "human" },
+        { name: "Document competing stakeholder needs and tensions", agent: "hybrid" },
+      ]},
+      { name: "Problem Framing", icon: "🎯", agent: "human", subtasks: [
+        { name: "Synthesise research and policy inputs into problem statements", agent: "human" },
+        { name: "Define 'How Might We' questions from multiple perspectives", agent: "human" },
+        { name: "Establish design principles for the engagement", agent: "human" },
+        { name: "Map assumptions and identify riskiest unknowns", agent: "hybrid" },
+        { name: "Draft scope boundaries (what's in / out)", agent: "human" },
+        { name: "Create a shared artefact (e.g. problem canvas) for team alignment", agent: "human" },
+      ]},
+      { name: "User & Ecosystem Mapping", icon: "🗺️", agent: "hybrid", subtasks: [
+        { name: "Identify primary, secondary, and edge-case user groups", agent: "hybrid" },
+        { name: "Map the end-to-end service ecosystem (front-stage and back-stage)", agent: "hybrid" },
+        { name: "Document existing user journeys from available data and analytics", agent: "agent" },
+        { name: "Identify assisted digital and accessibility needs early", agent: "human" },
+        { name: "Map cross-channel touchpoints (online, phone, face-to-face, letter)", agent: "hybrid" },
+      ]},
+    ],
+  },
+  {
+    id: "research", name: "Research & Synthesis", color: "#2a1a4a", accent: "#a78bfa",
+    description: "Deep qualitative and quantitative investigation into user needs, behaviours, and contexts.",
+    tasks: [
+      { name: "Research Planning", icon: "📋", agent: "hybrid", subtasks: [
+        { name: "Define research questions aligned to problem frames", agent: "human" },
+        { name: "Select appropriate research methods (interviews, contextual inquiry, diary studies, etc.)", agent: "human" },
+        { name: "Draft discussion guides and stimulus materials", agent: "hybrid" },
+        { name: "Plan recruitment criteria and sampling strategy", agent: "hybrid" },
+        { name: "Prepare ethics review and informed consent documentation", agent: "agent" },
+        { name: "Set up research ops (scheduling, recording, note-taking tools)", agent: "agent" },
+        { name: "Brief observers and co-researchers", agent: "human" },
+      ]},
+      { name: "Fieldwork Execution", icon: "🔬", agent: "human", subtasks: [
+        { name: "Conduct 1:1 depth interviews", agent: "human" },
+        { name: "Run contextual inquiry / observation sessions", agent: "human" },
+        { name: "Facilitate co-design or participatory design workshops", agent: "human" },
+        { name: "Perform pop-up / guerrilla research in service environments", agent: "human" },
+        { name: "Shadow front-line staff to understand operational reality", agent: "human" },
+        { name: "Collect quantitative survey data where needed", agent: "hybrid" },
+      ]},
+      { name: "Analysis & Synthesis", icon: "🧩", agent: "hybrid", subtasks: [
+        { name: "Transcribe and tag research sessions", agent: "agent" },
+        { name: "Run thematic analysis (affinity mapping, coding)", agent: "hybrid" },
+        { name: "Identify behavioural patterns and mental models", agent: "human" },
+        { name: "Build evidence-based personas or archetypes", agent: "hybrid" },
+        { name: "Create current-state journey maps grounded in research", agent: "hybrid" },
+        { name: "Map service blueprints (frontstage, backstage, support processes)", agent: "hybrid" },
+        { name: "Identify systemic barriers, pain points, and moments of delight", agent: "human" },
+        { name: "Synthesise insights into actionable design implications", agent: "human" },
+      ]},
+      { name: "Research Outputs & Storytelling", icon: "📖", agent: "hybrid", subtasks: [
+        { name: "Produce participant summaries and quote banks", agent: "agent" },
+        { name: "Create empathy maps and experience maps", agent: "hybrid" },
+        { name: "Write up findings playback / research report", agent: "hybrid" },
+        { name: "Design visual storytelling artefacts for stakeholder buy-in", agent: "hybrid" },
+        { name: "Present findings to delivery team, policy, and senior stakeholders", agent: "human" },
+      ]},
+    ],
+  },
+  {
+    id: "ideation", name: "Ideation & Concept Design", color: "#4a1a2a", accent: "#f472b6",
+    description: "Generating and evaluating design concepts that respond to user needs and policy intent.",
+    tasks: [
+      { name: "Ideation Facilitation", icon: "💡", agent: "human", subtasks: [
+        { name: "Plan and facilitate structured ideation workshops (Crazy 8s, design studio, etc.)", agent: "human" },
+        { name: "Use 'How Might We' questions to frame generative sessions", agent: "human" },
+        { name: "Involve multidisciplinary participants (policy, tech, ops, users)", agent: "human" },
+        { name: "Sketch and storyboard candidate concepts", agent: "human" },
+        { name: "Generate concept variations at different fidelity levels", agent: "hybrid" },
+        { name: "Explore service-level and interaction-level ideas separately", agent: "human" },
+      ]},
+      { name: "Concept Evaluation & Selection", icon: "⚖️", agent: "human", subtasks: [
+        { name: "Define evaluation criteria (user value, feasibility, policy alignment)", agent: "human" },
+        { name: "Run dot-voting, impact/effort matrices, or weighted scoring", agent: "hybrid" },
+        { name: "Sense-check concepts against accessibility and inclusion requirements", agent: "human" },
+        { name: "Assess technical feasibility with engineering leads", agent: "human" },
+        { name: "Validate concepts against GDS service standard criteria", agent: "hybrid" },
+        { name: "Select concepts to take forward into prototyping", agent: "human" },
+      ]},
+      { name: "Future-State Service Design", icon: "🔮", agent: "hybrid", subtasks: [
+        { name: "Design future-state journey maps showing ideal experience", agent: "hybrid" },
+        { name: "Create future-state service blueprints (front-stage/back-stage/support)", agent: "hybrid" },
+        { name: "Define channel strategy (digital-first, assisted digital, offline)", agent: "human" },
+        { name: "Map dependencies on other services, APIs, or data sources", agent: "hybrid" },
+        { name: "Identify organisational change requirements", agent: "human" },
+        { name: "Document design decisions and rationale", agent: "hybrid" },
+      ]},
+    ],
+  },
+  {
+    id: "prototyping", name: "Prototyping & Detailed Design", color: "#1a2a4a", accent: "#60a5fa",
+    description: "Turning concepts into tangible, testable prototypes at increasing levels of fidelity.",
+    tasks: [
+      { name: "Information Architecture", icon: "🏗️", agent: "hybrid", subtasks: [
+        { name: "Define content model and taxonomy", agent: "hybrid" },
+        { name: "Create site maps and navigation structures", agent: "hybrid" },
+        { name: "Run card sorting or tree testing exercises", agent: "hybrid" },
+        { name: "Map user flows and decision trees", agent: "hybrid" },
+        { name: "Define URL structures and naming conventions", agent: "agent" },
+        { name: "Plan progressive disclosure and branching logic", agent: "human" },
+      ]},
+      { name: "Low-Fidelity Prototyping", icon: "✏️", agent: "hybrid", subtasks: [
+        { name: "Paper sketch key screens and interaction patterns", agent: "human" },
+        { name: "Build wireframes using GOV.UK Design System components", agent: "hybrid" },
+        { name: "Create click-through prototypes in Figma / GOV.UK Prototype Kit", agent: "hybrid" },
+        { name: "Design form flows following GDS form design patterns", agent: "hybrid" },
+        { name: "Map error states, validation, and edge cases", agent: "hybrid" },
+        { name: "Document interaction patterns and micro-copy needs", agent: "hybrid" },
+      ]},
+      { name: "High-Fidelity Prototyping", icon: "🎨", agent: "hybrid", subtasks: [
+        { name: "Build detailed screen designs with real content", agent: "hybrid" },
+        { name: "Apply GOV.UK Design System / departmental design system accurately", agent: "hybrid" },
+        { name: "Design responsive breakpoints and mobile-first layouts", agent: "hybrid" },
+        { name: "Create interactive prototypes with realistic data and states", agent: "hybrid" },
+        { name: "Design notification, email, and letter templates (multi-channel)", agent: "hybrid" },
+        { name: "Specify component behaviour and animation", agent: "hybrid" },
+        { name: "Build coded prototypes using GOV.UK Prototype Kit where needed", agent: "hybrid" },
+      ]},
+      { name: "Content Design Collaboration", icon: "✍️", agent: "hybrid", subtasks: [
+        { name: "Partner with content designer on page-level content", agent: "human" },
+        { name: "Draft and iterate microcopy (labels, hints, errors)", agent: "hybrid" },
+        { name: "Ensure plain English and reading-age appropriateness", agent: "hybrid" },
+        { name: "Design content for multi-language / translation needs", agent: "hybrid" },
+        { name: "Review content against style guide and tone of voice", agent: "hybrid" },
+      ]},
+      { name: "Design System & Pattern Work", icon: "🧱", agent: "hybrid", subtasks: [
+        { name: "Identify reusable patterns emerging from the design", agent: "human" },
+        { name: "Contribute new patterns back to design system", agent: "hybrid" },
+        { name: "Document component specifications and usage guidelines", agent: "hybrid" },
+        { name: "Ensure consistency with GOV.UK or departmental design system", agent: "hybrid" },
+        { name: "Create Figma component libraries for the project", agent: "hybrid" },
+      ]},
+    ],
+  },
+  {
+    id: "testing", name: "Testing & Iteration", color: "#1a4a2a", accent: "#4ade80",
+    description: "Validating designs with real users and iterating based on evidence.",
+    tasks: [
+      { name: "Usability Testing", icon: "🧪", agent: "human", subtasks: [
+        { name: "Write usability test plans with clear success criteria", agent: "hybrid" },
+        { name: "Recruit representative participants (including assisted digital users)", agent: "hybrid" },
+        { name: "Moderate think-aloud usability sessions", agent: "human" },
+        { name: "Capture task completion rates, errors, and qualitative feedback", agent: "hybrid" },
+        { name: "Run remote unmoderated testing where appropriate", agent: "hybrid" },
+        { name: "Test with assistive technology users", agent: "human" },
+      ]},
+      { name: "Accessibility Assurance", icon: "♿", agent: "hybrid", subtasks: [
+        { name: "Conduct WCAG 2.2 AA compliance audit", agent: "hybrid" },
+        { name: "Test with screen readers (JAWS, NVDA, VoiceOver)", agent: "human" },
+        { name: "Validate keyboard navigation and focus management", agent: "hybrid" },
+        { name: "Check colour contrast and text resizing", agent: "agent" },
+        { name: "Review cognitive accessibility (plain language, clear structure)", agent: "human" },
+        { name: "Document accessibility decisions and exemptions", agent: "hybrid" },
+        { name: "Produce accessibility statement", agent: "hybrid" },
+      ]},
+      { name: "Design Iteration", icon: "🔄", agent: "hybrid", subtasks: [
+        { name: "Analyse testing findings and prioritise changes", agent: "hybrid" },
+        { name: "Update prototypes based on evidence", agent: "hybrid" },
+        { name: "Re-test critical flows after significant changes", agent: "human" },
+        { name: "Track design decisions and iteration log", agent: "agent" },
+        { name: "Negotiate scope changes with product owner based on findings", agent: "human" },
+        { name: "Validate iterations meet success metrics", agent: "hybrid" },
+      ]},
+      { name: "Quality Review & Critique", icon: "🔍", agent: "human", subtasks: [
+        { name: "Run internal design crits with UCD community", agent: "human" },
+        { name: "Peer review against GDS service standard points", agent: "human" },
+        { name: "Cross-check with interaction design heuristics", agent: "hybrid" },
+        { name: "Review end-to-end journey coherence", agent: "human" },
+        { name: "Validate against original design principles", agent: "human" },
+      ]},
+    ],
+  },
+  {
+    id: "delivery", name: "Delivery & Handover", color: "#4a3a1a", accent: "#fbbf24",
+    description: "Preparing designs for build, supporting developers, and ensuring design intent survives implementation.",
+    tasks: [
+      { name: "Design Specification", icon: "📐", agent: "hybrid", subtasks: [
+        { name: "Produce detailed design specs with measurements, spacing, and states", agent: "hybrid" },
+        { name: "Document all interaction states (default, hover, focus, error, loading, empty)", agent: "hybrid" },
+        { name: "Specify responsive behaviour across breakpoints", agent: "hybrid" },
+        { name: "Create redline annotations for complex interactions", agent: "agent" },
+        { name: "Write acceptance criteria from a design perspective", agent: "hybrid" },
+        { name: "Provide asset exports and icon specifications", agent: "agent" },
+      ]},
+      { name: "Developer Collaboration", icon: "👩‍💻", agent: "human", subtasks: [
+        { name: "Walk developers through design intent in refinement sessions", agent: "human" },
+        { name: "Pair with front-end developers during build", agent: "human" },
+        { name: "Review implemented designs against specs (design QA)", agent: "human" },
+        { name: "Resolve design-tech trade-offs collaboratively", agent: "human" },
+        { name: "Ensure GOV.UK Frontend / Design System components are used correctly", agent: "hybrid" },
+      ]},
+      { name: "Service Assessment Preparation", icon: "📝", agent: "hybrid", subtasks: [
+        { name: "Compile evidence for GDS service assessment (alpha / beta / live)", agent: "hybrid" },
+        { name: "Prepare design history and decision rationale documentation", agent: "hybrid" },
+        { name: "Demonstrate user-centred design process with artefacts", agent: "human" },
+        { name: "Show iteration based on research evidence", agent: "human" },
+        { name: "Present at service assessment panel", agent: "human" },
+      ]},
+      { name: "Knowledge Transfer & Documentation", icon: "📚", agent: "hybrid", subtasks: [
+        { name: "Create a design history blog / log", agent: "hybrid" },
+        { name: "Document design patterns and decisions for future teams", agent: "hybrid" },
+        { name: "Hand over Figma files, prototypes, and research repositories", agent: "hybrid" },
+        { name: "Write onboarding guide for incoming designers", agent: "hybrid" },
+        { name: "Archive research data in line with data retention policies", agent: "agent" },
+      ]},
+    ],
+  },
+  {
+    id: "continuous", name: "Continuous Improvement", color: "#3a1a4a", accent: "#c084fc",
+    description: "Monitoring live services and driving ongoing evidence-based improvement.",
+    tasks: [
+      { name: "Live Service Monitoring", icon: "📊", agent: "hybrid", subtasks: [
+        { name: "Set up and monitor analytics dashboards (completion rates, drop-off points)", agent: "hybrid" },
+        { name: "Track user satisfaction through feedback mechanisms", agent: "agent" },
+        { name: "Monitor accessibility compliance on live service", agent: "agent" },
+        { name: "Analyse support ticket themes and contact-centre data", agent: "agent" },
+        { name: "Review search analytics and failed search terms", agent: "agent" },
+        { name: "Identify performance against KPIs and OKRs", agent: "hybrid" },
+      ]},
+      { name: "Ongoing User Research", icon: "🔁", agent: "human", subtasks: [
+        { name: "Run regular pop-up research on live service", agent: "human" },
+        { name: "Conduct longitudinal studies with repeat users", agent: "human" },
+        { name: "A/B test design variations using analytics", agent: "hybrid" },
+        { name: "Investigate emerging pain points from data signals", agent: "hybrid" },
+        { name: "Feed findings back into backlog prioritisation", agent: "human" },
+      ]},
+      { name: "Service Evolution", icon: "🚀", agent: "human", subtasks: [
+        { name: "Propose design improvements based on accumulated evidence", agent: "hybrid" },
+        { name: "Redesign underperforming journeys", agent: "human" },
+        { name: "Respond to policy changes with service design updates", agent: "human" },
+        { name: "Evaluate emerging technologies and patterns for adoption", agent: "human" },
+        { name: "Contribute insights to cross-government design community", agent: "human" },
+        { name: "Maintain and evolve design system contributions", agent: "hybrid" },
+      ]},
+    ],
+  },
+];
+
+const AGENT_META = {
+  human:  { label: "Human-led",     icon: "👤", desc: "Requires human judgement, empathy, facilitation, or stakeholder navigation" },
+  agent:  { label: "Agent-led",     icon: "🤖", desc: "Can be reliably automated or agent-assisted with human oversight" },
+  hybrid: { label: "Human + Agent", icon: "🔀", desc: "Best delivered through human-agent collaboration" },
+};
+
+const AGENT_COLORS = { human: "var(--human)", agent: "var(--agent)", hybrid: "var(--hybrid)" };
+const AGENT_BGS    = { human: "var(--human-bg)", agent: "var(--agent-bg)", hybrid: "var(--hybrid-bg)" };
+
+// ===================================================================
+// STATE
+// ===================================================================
+let activePhase  = "discovery";
+let expandedSet  = new Set();
+let filterAgent  = null;
+
+// ===================================================================
+// HELPERS
+// ===================================================================
+function getAllSubtasks(phases) {
+  return (phases || PHASES).flatMap(p => p.tasks.flatMap(t => t.subtasks));
+}
+
+function countByAgent(subtasks) {
+  return {
+    human:  subtasks.filter(s => s.agent === "human").length,
+    hybrid: subtasks.filter(s => s.agent === "hybrid").length,
+    agent:  subtasks.filter(s => s.agent === "agent").length,
+  };
+}
+
+function badgeHTML(type, size) {
+  const m = AGENT_META[type];
+  const fs = size === "md" ? 12 : 10;
+  return `<span class="badge badge-${type}" style="font-size:${fs}px"><span class="badge-icon">${m.icon}</span>${m.label}</span>`;
+}
+
+// ===================================================================
+// RENDER
+// ===================================================================
+function render() {
+  const phase = PHASES.find(p => p.id === activePhase);
+  const phaseIdx = PHASES.indexOf(phase);
+
+  // Legend
+  const legendEl = document.getElementById("legend");
+  legendEl.innerHTML = Object.entries(AGENT_META).map(([type, m]) => `
+    <button class="legend-btn ${filterAgent === type ? 'active-' + type : ''}" data-type="${type}" onclick="toggleFilter('${type}')">
+      <span class="legend-icon">${m.icon}</span>
+      <div>
+        <div class="legend-label">${m.label}</div>
+        <div class="legend-desc">${m.desc}</div>
+      </div>
+    </button>
+  `).join("");
+
+  // Stats
+  const all = getAllSubtasks();
+  const total = all.length;
+  const counts = countByAgent(all);
+  const statsEl = document.getElementById("stats");
+  statsEl.innerHTML = `
+    <div class="stat-card total">
+      <div class="stat-number">${total}</div>
+      <div class="stat-label">Total subtasks mapped</div>
+    </div>
+    ${["human","hybrid","agent"].map(t => `
+      <div class="stat-card" data-type="${t}">
+        <div class="stat-number">${counts[t]}</div>
+        <div class="stat-label">${AGENT_META[t].label} (${Math.round(counts[t]/total*100)}%)</div>
+      </div>
+    `).join("")}
+  `;
+
+  // Timeline
+  const timelineEl = document.getElementById("timeline");
+  timelineEl.innerHTML = PHASES.map((p, i) => {
+    const active = p.id === activePhase;
+    const past = i < phaseIdx;
+    const nodeStyle = active
+      ? `background:${p.accent};border-color:${p.color};color:${p.color}`
+      : `background:#e2e8f0;color:#94a3b8`;
+    const connStyle = past ? `background:${PHASES[i].accent}` : '';
+    const conn = i < PHASES.length - 1 ? `<div class="timeline-connector" style="${connStyle}"></div>` : '';
+    return `<div style="display:flex;align-items:center">
+      <button class="timeline-node" style="${nodeStyle}" onclick="selectPhase('${p.id}')">${i+1}</button>
+      ${conn}
+    </div>`;
+  }).join("");
+
+  // Pills
+  const pillsEl = document.getElementById("pills");
+  pillsEl.innerHTML = PHASES.map((p, i) => {
+    const active = p.id === activePhase;
+    const style = active ? `background:${p.color};color:${p.accent}` : '';
+    return `<button class="phase-pill" style="${style}" onclick="selectPhase('${p.id}')"><span class="pill-num">${i+1}.</span>${p.name}</button>`;
+  }).join("");
+
+  // Phase Header
+  const phEl = document.getElementById("phaseHeader");
+  phEl.innerHTML = `
+    <div class="phase-header" style="background:linear-gradient(135deg,${phase.color},${phase.color}dd)">
+      <div class="phase-count" style="color:${phase.accent}">Phase ${phaseIdx+1} of ${PHASES.length}</div>
+      <h2>${phase.name}</h2>
+      <div class="phase-desc">${phase.description}</div>
+    </div>
+  `;
+
+  // Phase Summary
+  const pSubs = phase.tasks.flatMap(t => t.subtasks);
+  const pTotal = pSubs.length;
+  const pCounts = countByAgent(pSubs);
+  const psEl = document.getElementById("phaseSummary");
+  psEl.innerHTML = `
+    <div class="phase-summary">
+      <span class="ps-label">${pTotal} subtasks in this phase:</span>
+      ${["human","hybrid","agent"].map(t => `
+        <div class="ps-item">
+          <div class="ps-bar" style="width:${Math.max(pCounts[t]*3,8)}px;background:${AGENT_COLORS[t]}"></div>
+          <span class="ps-text">${pCounts[t]} ${AGENT_META[t].label} (${Math.round(pCounts[t]/pTotal*100)}%)</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  // Controls
+  document.getElementById("controls").innerHTML = `
+    <button class="ctrl-btn" onclick="expandAll()">Expand all</button>
+    <button class="ctrl-btn" onclick="collapseAll()">Collapse all</button>
+  `;
+
+  // Task Cards
+  const filtered = filterAgent
+    ? phase.tasks.filter(t => t.agent === filterAgent || t.subtasks.some(s => s.agent === filterAgent))
+    : phase.tasks;
+
+  const cardsEl = document.getElementById("taskCards");
+
+  if (filtered.length === 0) {
+    cardsEl.innerHTML = `<div class="empty-state">No tasks match this filter in the current phase.</div>`;
+  } else {
+    cardsEl.innerHTML = filtered.map(task => {
+      const exp = expandedSet.has(task.name);
+      const sc = countByAgent(task.subtasks);
+      const filteredSubs = filterAgent
+        ? task.subtasks.filter(s => s.agent === filterAgent)
+        : task.subtasks;
+
+      return `
+        <div class="task-card ${exp ? 'expanded' : ''}">
+          <button class="task-toggle" onclick="toggleTask('${task.name.replace(/'/g,"\\'")}')">
+            <span class="task-icon">${task.icon}</span>
+            <div class="task-info">
+              <div class="task-name">${task.name}</div>
+              <div class="task-meta">
+                <span class="task-count">${task.subtasks.length} subtasks</span>
+                ${badgeHTML(task.agent)}
+              </div>
+            </div>
+            <div class="ratio-bars">
+              ${sc.human ? `<div class="ratio-seg" style="width:${sc.human*6}px;background:var(--human)"></div>` : ''}
+              ${sc.hybrid ? `<div class="ratio-seg" style="width:${sc.hybrid*6}px;background:var(--hybrid)"></div>` : ''}
+              ${sc.agent ? `<div class="ratio-seg" style="width:${sc.agent*6}px;background:var(--agent)"></div>` : ''}
+            </div>
+            <span class="task-arrow">▼</span>
+          </button>
+          <div class="subtask-list">
+            <div class="subtask-divider" style="background:linear-gradient(to right,${phase.accent}33,transparent)"></div>
+            ${filteredSubs.map((st, i) => `
+              <div class="subtask-row">
+                <div class="st-icon st-icon-${st.agent}">${AGENT_META[st.agent].icon}</div>
+                <div class="st-text">${st.name}</div>
+                ${badgeHTML(st.agent)}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Footer
+  const totalTasks = PHASES.reduce((a, p) => a + p.tasks.length, 0);
+  const totalSubs = PHASES.reduce((a, p) => a + p.tasks.flatMap(t => t.subtasks).length, 0);
+  document.getElementById("footer").innerHTML = `
+    <strong>About this map:</strong> This skills audit covers ${PHASES.length} phases, ${totalTasks} tasks, and ${totalSubs} subtasks across the UX/Service Design lifecycle. Agent responsibility indicators reflect a near-future view of agentic delivery capabilities, where "Agent-led" tasks still require human oversight and quality assurance.
+  `;
+}
+
+// ===================================================================
+// ACTIONS
+// ===================================================================
+function selectPhase(id) {
+  activePhase = id;
+  expandedSet.clear();
+  render();
+  document.getElementById("phaseHeader").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function toggleTask(name) {
+  if (expandedSet.has(name)) expandedSet.delete(name);
+  else expandedSet.add(name);
+  render();
+}
+
+function expandAll() {
+  const phase = PHASES.find(p => p.id === activePhase);
+  phase.tasks.forEach(t => expandedSet.add(t.name));
+  render();
+}
+
+function collapseAll() {
+  expandedSet.clear();
+  render();
+}
+
+function toggleFilter(type) {
+  filterAgent = filterAgent === type ? null : type;
+  render();
+}
+
+// ===================================================================
+// INIT
+// ===================================================================
+render();
+</script>
+
+</body>
+</html>
